@@ -1,0 +1,1 @@
+{"dependencies":{"pg":"^8.13.1"},"description":"XGS DISTRIBUTION — musique/vidéo, produits digitaux et produits physiques. Commandes et soumissions par courriel, paiement Stripe + Interac.","engines":{"node":">=22.5"},"main":"server.js","name":"xgs-distribution","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
