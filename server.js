@@ -86,4 +86,4 @@ function serve(res,pn){
   const ext=path.extname(file),ct={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.svg':'image/svg+xml'}[ext]||'application/octet-stream';
   res.writeHead(200,{...sec(),'Content-Type':ct,'Cache-Control':'no-cache'});res.end(d)});
 }
-server.listen(PORT,()=>console.log('XGS DISTRIBUTION on '+PORT));
+module.exports=server;if(require.main===module)server.listen(PORT,()=>console.log('XGS DISTRIBUTION on '+PORT));
