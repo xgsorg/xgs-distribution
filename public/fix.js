@@ -44,3 +44,15 @@ document.addEventListener('click',function(){setTimeout(ap,50);setTimeout(ap,400
 function rst(){document.querySelectorAll('form button').forEach(function(b){if(/Envoi|Sending|Ap voye/.test(b.textContent))b.textContent=L()==='en'?'✅ Sent!':L()==='ht'?'✅ Voye!':'✅ Envoyé!';setTimeout(function(){if(/✅/.test(b.textContent))b.textContent=L()==='en'?'Send':L()==='ht'?'Voye':'Envoyer'},2500)})}
 var oa=window.alert;window.alert=function(m){oa(m);rst()};
 document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(){setTimeout(rst,9000)})});})();
+
+(function(){var S=[
+["Une seule plateforme : distribution musique et vidéo, vente de produits digitaux et produits physiques. Tu soumets, on distribue, tu es payé — partout dans le monde, y compris Haïti.","One platform: music and video distribution, digital and physical product sales. You submit, we distribute, you get paid — worldwide, including Haiti.","Yon sèl platfòm: distribisyon mizik ak videyo, vant pwodwi dijital ak fizik. Ou soumèt, nou distribye, ou resevwa peman — tout kote nan mond lan, Ayiti ladan l."],
+["Les produits ci-dessus sont des exemples étiquetés pour montrer les catégories.","The products above are labeled examples showing the categories.","Pwodwi anwo yo se egzanp ki make pou montre kategori yo."],
+["Les vrais produits des artistes / vendeurs validés s'ajoutent ici","Real products from approved artists / sellers are added here","Vrè pwodwi atis / vandè apwouve yo ajoute isit la"],
+["COMMANDER / ORDER","ORDER","KÒMANDE"],["VENDRE / DISTRIBUER","SELL / DISTRIBUTE","VANN / DISTRIBYE"],
+["Interac —envoyez le virement à","Interac — send the transfer to","Interac — voye transfè a bay"],
+["—Musique • Vidéo • Digital • Physique","— Music • Video • Digital • Physical","— Mizik • Videyo • Dijital • Fizik"],
+["Commission et conditions confirmées par courriel après validation.","Commission and terms confirmed by email after approval.","Komisyon ak kondisyon konfime pa imèl apre apwobasyon."],
+["Aucun produit n'est publié sans ton accord.","No product is published without your agreement.","Yo pa pibliye okenn pwodwi san akò ou."]];
+function ap2(){var l=document.documentElement.lang||'fr',i=l==='en'?1:l==='ht'?2:0,w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(function(n){S.forEach(function(p){p.forEach(function(v){if(v&&n.nodeValue.indexOf(v)>-1)n.nodeValue=n.nodeValue.split(v).join(p[i])})})})}
+setInterval(ap2,1200);setTimeout(ap2,350);})();
