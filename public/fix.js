@@ -56,3 +56,13 @@ document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit
 ["Aucun produit n'est publié sans ton accord.","No product is published without your agreement.","Yo pa pibliye okenn pwodwi san akò ou."]];
 function ap2(){var l=document.documentElement.lang||'fr',i=l==='en'?1:l==='ht'?2:0,w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(function(n){S.forEach(function(p){p.forEach(function(v){if(v&&n.nodeValue.indexOf(v)>-1)n.nodeValue=n.nodeValue.split(v).join(p[i])})})})}
 setInterval(ap2,1200);setTimeout(ap2,350);})();
+
+(function(){var R=[
+[/Une seule plateforme|One platform:|Yon sèl platfòm:/,["Une seule plateforme : distribution musique et vidéo, vente de produits digitaux et produits physiques. Tu soumets, on distribue, tu es payé.","One platform: music and video distribution, digital and physical product sales. You submit, we distribute, you get paid.","Yon sèl platfòm: distribisyon mizik ak videyo, vant pwodwi dijital ak fizik. Ou soumèt, nou distribye, ou resevwa peman."]],
+[/Les vrais produits|Real products from|Vrè pwodwi atis/, ["Les vrais produits des vendeurs/artistes seront ajoutés après soumission et validation.","Real seller/artist products will be added after submission and approval.","Vrè pwodwi vandè/atis yo ap ajoute apre soumisyon ak apwobasyon."]],
+[/COMMANDER|ORDER$|KÒMANDE$/,["COMMANDER / ORDER","ORDER","KÒMANDE"]],
+[/VENDRE|SELL \/ DISTRIBUTE|VANN \/ DISTRIBYE/,["🚀 VENDRE / DISTRIBUER","🚀 SELL / DISTRIBUTE","🚀 VANN / DISTRIBYE"]],
+[/Interac.*(virement|transfer|transfè)/,["Interac — envoyez le virement à ","Interac — send the transfer to ","Interac — voye transfè a bay "]],
+[/(Musique|Music|Mizik).*(Vidéo|Video|Videyo).*(Digital|Dijital).*(Physique|Physical|Fizik)/,["— Musique • Vidéo • Digital • Physique","— Music • Video • Digital • Physical","— Mizik • Videyo • Dijital • Fizik"]]];
+function ap3(){var l=document.documentElement.lang||'fr',i=l==='en'?1:l==='ht'?2:0,w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(function(n){var t=n.nodeValue.trim();if(!t)return;R.forEach(function(r){if(r[0].test(t)&&t!==r[1][i])n.nodeValue=r[1][i]})})}
+setInterval(ap3,1000);setTimeout(ap3,400);})();
