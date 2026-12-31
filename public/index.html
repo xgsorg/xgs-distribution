@@ -67,4 +67,4 @@ document.getElementById('submitForm').onsubmit=async e=>{e.preventDefault();cons
  const d=await post('/api/submit',Object.fromEntries(f),el);
  el.textContent=d.ok?('✅ '+(lang==='fr'?'Soumission reçue':'Submission received')+' '+d.reference+' — '+(lang==='fr'?'on te répond par courriel.':'we reply by email.')):('⚠️ '+d.error);};
 if(new URLSearchParams(location.search).get('paiement')==='succes')alert(lang==='fr'?'Paiement reçu, merci !':'Payment received, thank you!');
-async function subscribe(p){let r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:p})});let d=await r.json();if(d.url)location=d.url;else alert(d.error||'Stripe not configured')}</script><script src="fix.js?v=4"></script></body></html>
+async function subscribe(p){let r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:p})});let d=await r.json();if(d.url)location=d.url;else alert(d.error||'Stripe not configured')}</script><script src="fix.js?v=5"></script></body></html>
