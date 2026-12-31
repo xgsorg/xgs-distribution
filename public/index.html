@@ -1,0 +1,70 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XGS DISTRIBUTION — Musique, Vidéo, Digital & Physique</title>
+<meta name="description" content="XGS DISTRIBUTION : plateforme de distribution musique et vidéo, produits digitaux et produits physiques. Vends et distribue partout.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0a0618;color:#f4f1ff}
+header{position:sticky;top:0;background:rgba(10,6,24,.92);backdrop-filter:blur(8px);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3b2a7a;z-index:5}
+.logo{font-weight:900;font-size:22px;letter-spacing:1px}.logo span{background:linear-gradient(90deg,#a855f7,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+button{cursor:pointer;border:0;border-radius:999px;padding:10px 18px;font-weight:700}
+.lang{background:#241653;color:#fff}.cta{background:linear-gradient(90deg,#a855f7,#22d3ee);color:#0a0618}
+.hero{padding:64px 20px 40px;text-align:center;background:radial-gradient(700px 320px at 50% 0,#4c1d95,transparent)}
+.hero h1{font-size:clamp(32px,6vw,58px);margin:0 0 12px}.hero p{max-width:720px;margin:auto;color:#cfc6ff;font-size:18px}
+section{max-width:1100px;margin:auto;padding:36px 20px}h2{font-size:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#160f33;border:1px solid #3b2a7a;border-radius:18px;padding:20px}.card .tag{display:inline-block;background:#2e1065;color:#c4b5fd;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.price{font-size:24px;font-weight:900;color:#22d3ee}.card button{background:#a855f7;color:#fff;width:100%}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tabs button{background:#241653;color:#fff}.tabs button.on{background:linear-gradient(90deg,#a855f7,#22d3ee);color:#0a0618}
+form{display:grid;gap:10px;background:#160f33;border:1px solid #3b2a7a;border-radius:18px;padding:20px}
+input,select,textarea{padding:12px;border-radius:10px;border:1px solid #3b2a7a;background:#0a0618;color:#fff;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.note{color:#cfc6ff;font-size:14px}.msg{white-space:pre-wrap;background:#0f2a1d;border:1px solid #166534;padding:14px;border-radius:12px;display:none}
+footer{padding:30px 20px;text-align:center;color:#9d8fff;border-top:1px solid #3b2a7a}
+</style></head><body>
+<header><div class="logo">XGS <span>DISTRIBUTION</span></div><div><button class="lang" onclick="setLang(lang==='fr'?'en':'fr')">FR / EN</button> <button class="cta" onclick="document.getElementById('vendre').scrollIntoView({behavior:'smooth'})" data-fr="Vendre / Distribuer" data-en="Sell / Distribute">Vendre / Distribuer</button></div></header>
+<div class="hero"><h1 data-fr="Ta musique. Tes produits. Partout." data-en="Your music. Your products. Everywhere.">Ta musique. Tes produits. Partout.</h1>
+<p data-fr="Une seule plateforme : distribution musique et vidéo, vente de produits digitaux et produits physiques. Tu soumets, on distribue, tu es payé." data-en="One platform: music and video distribution, digital product sales and physical products. You submit, we distribute, you get paid.">Une seule plateforme : distribution musique et vidéo, vente de produits digitaux et produits physiques. Tu soumets, on distribue, tu es payé.</p></div>
+<section><h2 data-fr="📣 Catalogue" data-en="📣 Catalog">📣 Catalogue</h2>
+<div class="tabs" id="tabs"></div><div class="grid" id="grid"></div>
+<p class="note" data-fr="Les produits ci-dessus sont des exemples étiquetés pour montrer les catégories. Les vrais produits des vendeurs/artistes seront ajoutés après soumission et validation." data-en="Products above are labelled examples showing the categories. Real seller/artist products are added after submission and approval.">Les produits ci-dessus sont des exemples étiquetés pour montrer les catégories. Les vrais produits des vendeurs/artistes seront ajoutés après soumission et validation.</p></section>
+<section class="two">
+<div><h2 data-fr="🛒 Commander" data-en="🛒 Order">🛒 Commander</h2>
+<form id="orderForm"><div id="cart" class="note"></div>
+<input name="name" required placeholder="Nom / Name"><input name="email" type="email" required placeholder="Courriel / Email">
+<input name="address" placeholder="Adresse livraison (physique) / Shipping address (physical)">
+<textarea name="note" placeholder="Note"></textarea>
+<label><input type="radio" name="payment" value="stripe" checked style="width:auto"> <span data-fr="Payer par carte (Stripe)" data-en="Pay by card (Stripe)">Payer par carte (Stripe)</span></label>
+<label><input type="radio" name="payment" value="interac" style="width:auto"> Interac — <span data-fr="envoyez le virement à" data-en="send transfer to">envoyez le virement à</span> <b>ligne15000@outlook.com</b></label>
+<button class="cta" type="submit" data-fr="Envoyer la commande" data-en="Send order">Envoyer la commande</button><div class="msg" id="orderMsg"></div></form></div>
+<div id="vendre"><h2 data-fr="🚀 Vendre / Distribuer" data-en="🚀 Sell / Distribute">🚀 Vendre / Distribuer</h2>
+<form id="submitForm"><input name="name" required placeholder="Nom / artiste / boutique — Name / artist / shop"><input name="email" type="email" required placeholder="Courriel / Email">
+<select name="category"><option value="media">🎵 Musique / Vidéo — Music / Video</option><option value="digital">💾 Produit digital — Digital product</option><option value="physical">📦 Produit physique — Physical product</option></select>
+<input name="title" required placeholder="Titre du produit / Product title"><input name="link" placeholder="Lien fichier / produit — File / product link">
+<input name="price" placeholder="Prix voulu / Your price"><textarea name="description" placeholder="Description"></textarea>
+<button class="cta" type="submit" data-fr="Soumettre" data-en="Submit">Soumettre</button><div class="msg" id="submitMsg"></div></form>
+<p class="note" data-fr="Commission et conditions confirmées par courriel après validation. Aucun produit n'est publié sans ton accord." data-en="Commission and terms confirmed by email after approval. Nothing is published without your agreement.">Commission et conditions confirmées par courriel après validation. Aucun produit n'est publié sans ton accord.</p></div>
+</section>
+<footer>XGS DISTRIBUTION © <span id="y"></span> — <span data-fr="Musique • Vidéo • Digital • Physique" data-en="Music • Video • Digital • Physical">Musique • Vidéo • Digital • Physique</span></footer>
+<script>
+let lang='fr',cat='all',products=[],cart={};
+const cats={all:['Tout','All'],media:['🎵 Musique / Vidéo','🎵 Music / Video'],digital:['💾 Digital','💾 Digital'],physical:['📦 Physique','📦 Physical']};
+function setLang(l){lang=l;document.documentElement.lang=l;document.querySelectorAll('[data-fr]').forEach(e=>e.textContent=e.dataset[l]);render()}
+function render(){
+ document.getElementById('tabs').innerHTML=Object.keys(cats).map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';render()">${cats[c][lang==='fr'?0:1]}</button>`).join('');
+ document.getElementById('grid').innerHTML=products.filter(p=>cat==='all'||p.cat===cat).map(p=>`<div class="card"><span class="tag">${cats[p.cat][lang==='fr'?0:1]}</span><h3>${lang==='fr'?p.fr:p.en}</h3><p class="note">${lang==='fr'?p.dfr:p.den}</p><p class="price">${p.priceFormatted}</p><button onclick="add('${p.id}')">${lang==='fr'?'Ajouter au panier':'Add to cart'} ${cart[p.id]?'('+cart[p.id]+')':''}</button></div>`).join('');
+ const items=Object.entries(cart);const total=items.reduce((s,[id,q])=>s+products.find(p=>p.id===id).price*q,0);
+ document.getElementById('cart').textContent=items.length?items.map(([id,q])=>{const p=products.find(x=>x.id===id);return (lang==='fr'?p.fr:p.en)+' x'+q}).join('\n')+'\nTotal: '+(total/100).toFixed(2).replace('.',',')+' $ CAD':(lang==='fr'?'Panier vide — ajoute un produit du catalogue.':'Empty cart — add a catalog product.');
+}
+function add(id){cart[id]=(cart[id]||0)+1;render();document.getElementById('orderForm').scrollIntoView({behavior:'smooth'})}
+fetch('/api/products').then(r=>r.json()).then(d=>{products=d.products;render()});
+document.getElementById('y').textContent=new Date().getFullYear();
+async function post(url,data,el){el.style.display='block';el.textContent='…';const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json();return d}
+document.getElementById('orderForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),el=document.getElementById('orderMsg');
+ const d=await post('/api/order',{name:f.get('name'),email:f.get('email'),address:f.get('address'),note:f.get('note'),payment:f.get('payment'),items:Object.entries(cart).map(([id,qty])=>({id,qty}))},el);
+ if(!d.ok){el.textContent='⚠️ '+d.error;return}
+ el.textContent='✅ '+(lang==='fr'?'Commande reçue':'Order received')+' '+d.reference+' — '+d.total+(d.checkoutUrl?'':('\nInterac: ligne15000@outlook.com — '+(lang==='fr'?'indique la référence':'write the reference')+' '+d.reference))+(d.stripeError?'\n⚠️ Stripe: '+d.stripeError:'');
+ if(d.checkoutUrl)location.href=d.checkoutUrl;};
+document.getElementById('submitForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),el=document.getElementById('submitMsg');
+ const d=await post('/api/submit',Object.fromEntries(f),el);
+ el.textContent=d.ok?('✅ '+(lang==='fr'?'Soumission reçue':'Submission received')+' '+d.reference+' — '+(lang==='fr'?'on te répond par courriel.':'we reply by email.')):('⚠️ '+d.error);};
+if(new URLSearchParams(location.search).get('paiement')==='succes')alert(lang==='fr'?'Paiement reçu, merci !':'Payment received, thank you!');
+</script></body></html>
